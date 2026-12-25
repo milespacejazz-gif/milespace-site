@@ -5,6 +5,7 @@
 .subnav a:hover{color:var(--ink)}
 .subnav a.on{color:var(--acc);border-bottom-color:var(--acc)}
 @media(max-width:760px){.subnav{top:64px}.subnav a{padding:12px 12px;font-size:13px}.crumb{padding-top:132px}}
+@media(max-width:560px){.nav .wrap{height:60px}.subnav{top:60px}.crumb{padding-top:120px}}
 
 /* MileSpace — topic / article pages */
 
@@ -122,3 +123,22 @@
 .post span{color:var(--low);font-size:14px}
 .post .more{margin-top:auto;font-family:var(--mono);font-size:12px;letter-spacing:.1em;color:var(--acc)}
 @media(max-width:860px){.posts{grid-template-columns:1fr}}
+
+
+
+
+/* ===== in-page table of contents (sticky, scrolls without fading) ===== */
+.tocbar{position:sticky;top:132px;z-index:44;background:rgba(11,10,8,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.tocbar .wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.tocbar .wrap::-webkit-scrollbar{display:none}
+.tocbar a{padding:12px 14px;font-size:13px;color:var(--mute);white-space:nowrap;border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
+.tocbar a:hover{color:var(--ink)}
+.tocbar a.on{color:var(--acc);border-bottom-color:var(--acc)}
+@media(max-width:760px){
+  .tocbar{top:118px}
+  .tocbar a{padding:11px 11px;font-size:12.5px}
+}
+@media(max-width:560px){
+  .tocbar{top:106px}
+  .tocbar a{padding:10px 10px;font-size:12px}
+}

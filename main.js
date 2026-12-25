@@ -41,6 +41,23 @@
     b.addEventListener("click", function () { setLang(b.getAttribute("data-lang-btn"), true); });
   });
 
+
+  /* in-page anchors: smooth scroll, stop under the fixed header (no fade) */
+  document.addEventListener("click", function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (!a) return;
+    var id = a.getAttribute("href").slice(1);
+    if (!id) return;
+    var el = document.getElementById(id);
+    if (!el) return;
+    e.preventDefault();
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var navEl = $(".nav");
+    var off = (navEl ? navEl.getBoundingClientRect().height : 0) + 14;
+    window.scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + window.scrollY - off), behavior: reduce ? "auto" : "smooth" });
+    if (history.replaceState) history.replaceState(null, "", "#" + id);
+  });
+
   /* nav */
   var nav = $(".nav");
   function onScroll() { if (nav) nav.classList.toggle("scrolled", window.scrollY > 40); }
