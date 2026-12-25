@@ -1,12 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://milespace.co/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-    <image:image><image:loc>https://milespace.co/img/live7.jpg</image:loc><image:title>台中婚禮樂團 美式婚禮現場演奏</image:title></image:image>
-    <image:image><image:loc>https://milespace.co/img/live5.jpg</image:loc><image:title>酒會音樂節目 爵士樂團表演</image:title></image:image>
-    <image:image><image:loc>https://milespace.co/img/live1.jpg</image:loc><image:title>MileSpace 台中爵士樂團現場演出</image:title></image:image>
+    <lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://milespace.co/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://milespace.co/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://milespace.co/"/>
   </url>
+  <url><loc>https://milespace.co/booking/</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://milespace.co/wedding-band/</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://milespace.co/american-wedding/</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://milespace.co/cocktail-party/</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://milespace.co/corporate/</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://milespace.co/journal/</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://milespace.co/journal/wedding-band-price.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://milespace.co/journal/ceremony-songs.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://milespace.co/journal/outdoor-wedding-audio.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://milespace.co/journal/year-end-party-band.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://milespace.co/journal/setlist-for-cocktail.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
 </urlset>
