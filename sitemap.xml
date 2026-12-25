@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://milespace.co/</loc>
     <lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>1.0</priority>
@@ -18,4 +18,9 @@
   <url><loc>https://milespace.co/journal/outdoor-wedding-audio.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://milespace.co/journal/year-end-party-band.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://milespace.co/journal/setlist-for-cocktail.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://milespace.co/wedding/</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.9</priority><image:image><image:loc>https://milespace.co/wedding/assets/wedding/01_banquet_trio_wide.jpg</image:loc></image:image><image:image><image:loc>https://milespace.co/wedding/assets/wedding/02_banquet_trio_closeup.jpg</image:loc></image:image><image:image><image:loc>https://milespace.co/wedding/assets/wedding/05_klx_full_band.jpg</image:loc></image:image><image:image><image:loc>https://milespace.co/wedding/assets/wedding/09_swing_full_band.jpg</image:loc></image:image></url>
+  <url><loc>https://milespace.co/wedding/guides/</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://milespace.co/wedding/guides/wedding-band-price-guide/</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority><image:image><image:loc>https://milespace.co/wedding/assets/wedding/01_banquet_trio_wide.jpg</image:loc></image:image><image:image><image:loc>https://milespace.co/wedding/assets/wedding/02_banquet_trio_closeup.jpg</image:loc></image:image></url>
+  <url><loc>https://milespace.co/wedding/guides/taichung-wedding-band-guide/</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority><image:image><image:loc>https://milespace.co/wedding/assets/wedding/02_banquet_trio_closeup.jpg</image:loc></image:image><image:image><image:loc>https://milespace.co/wedding/assets/wedding/05_klx_full_band.jpg</image:loc></image:image></url>
+  <url><loc>https://milespace.co/wedding/guides/wedding-jazz-vs-pop-band/</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority><image:image><image:loc>https://milespace.co/wedding/assets/wedding/07_vocal_piano_duo.jpg</image:loc></image:image><image:image><image:loc>https://milespace.co/wedding/assets/wedding/09_swing_full_band.jpg</image:loc></image:image></url>
 </urlset>

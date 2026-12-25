@@ -1,0 +1,27 @@
+/* 婚禮音樂指南文章補充樣式 — 對齊 v0 婚禮專頁：象牙白底、炭黑字、襯線標題、極簡細線 */
+:root{--bg:#FBFAF7;--bg2:#F4F2EC;--ink:#1A1917;--line:#1A1917}
+.prose figure img{width:100%;height:auto;border:1px solid var(--hair);background:var(--bg2)}
+.prose figure.portrait img,.prose figure img[height="1400"]{max-width:520px;margin:0 auto}
+.prose figcaption{font-family:var(--mono);font-size:12px;letter-spacing:.06em}
+.prose h2{scroll-margin-top:96px}
+.inline-cta{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:28px 0;margin:48px 0 0}
+.inline-cta .mono{color:var(--low)}
+.inline-cta h3{font-size:24px;margin:8px 0 6px}
+.inline-cta p{color:var(--mute);font-size:15px;margin:0}
+.inline-acts{display:flex;flex-direction:column;gap:8px}
+.inline-acts .btn{justify-content:center;height:46px;font-size:14px}
+@media(max-width:720px){.inline-cta{grid-template-columns:1fr}.inline-acts{flex-direction:row;flex-wrap:wrap}}
+.cta-s .btn.solid{background:#f3ede2;color:#0b0a08;border-color:#f3ede2}
+.cta-s .btn.ghost{color:#f3ede2;border-color:rgba(243,237,226,.6)}
+.cta-s .btn.ghost:hover{background:#f3ede2;color:#0b0a08}
+.blog-list{display:grid;gap:0;border-top:1px solid var(--ink)}
+.blog-card{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);padding:clamp(28px,4vw,44px) 0;border-bottom:1px solid var(--hair);align-items:center}
+.blog-card img{width:100%;aspect-ratio:4/3;object-fit:cover;border:1px solid var(--hair)}
+.blog-card .mono{color:var(--low)}
+.blog-card h2{font-family:var(--serif);font-size:clamp(22px,2.6vw,32px);line-height:1.35;margin:10px 0 12px}
+.blog-card p{color:var(--mute)}
+.blog-card .more{display:inline-block;margin-top:16px;border-bottom:1px solid var(--ink);padding-bottom:2px;font-size:15px}
+.blog-card:hover h2{text-decoration:underline}
+@media(max-width:760px){.blog-card{grid-template-columns:1fr}}
+.art-head .eyebrow{flex-wrap:wrap;row-gap:4px}
+.art-head .eyebrow b{white-space:nowrap}
