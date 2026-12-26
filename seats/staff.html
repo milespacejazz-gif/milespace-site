@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#26251f">
+  <title>現場工作人員後台｜MileSpace</title>
+  <link rel="stylesheet" href="styles.css?v=20261227live1">
+  <link rel="stylesheet" href="staff.css?v=20261227live1">
+  <script src="seats-config.js?v=20261227live1" defer></script>
+  <script src="live-config.js?v=20261227live1" defer></script>
+  <script src="staff.js?v=20261227live1" defer></script>
+</head>
+<body class="staff-body">
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./index.html" aria-label="返回選位頁">MileSpace</a>
+      <a id="guest-link" class="staff-link" href="./index.html">返回客人選位頁</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <form id="staff-login" class="verify-form staff-login">
+      <h1>現場工作人員後台</h1>
+      <p class="small muted">請輸入工作人員管理 PIN，查看 12 月正式報名與座位資料。</p>
+      <label for="staff-pin">管理 PIN</label>
+      <input id="staff-pin" type="password" inputmode="numeric" autocomplete="current-password" required>
+      <p id="staff-login-error" class="form-error" role="alert" hidden></p>
+      <button id="staff-login-button" class="primary full" type="submit">登入後台</button>
+    </form>
+    <div id="staff-content" hidden>
+    <div class="staff-top">
+      <div class="staff-heading">
+        <h1>現場工作人員後台</h1>
+        <span class="staff-test">正式報名表</span>
+      </div>
+      <div class="staff-show">
+        <label for="staff-show">演出場次</label>
+        <select id="staff-show"></select>
+      </div>
+      <div class="staff-live-actions">
+        <div id="staff-stats" class="staff-stats" aria-live="polite"></div>
+        <div class="staff-actions">
+          <button type="button" id="staff-refresh" class="secondary">更新座位狀況</button>
+          <button type="button" id="staff-logout" class="secondary">登出</button>
+        </div>
+      </div>
+    </div>
+    <p id="staff-message" class="staff-message" role="status" hidden></p>
+
+    <div class="staff-layout">
+      <section class="staff-map-column" aria-label="座位平面圖">
+        <div class="staff-map-toolbar">
+          <ul class="legend">
+            <li><span class="swatch st-free"></span>空位・可指派</li>
+            <li><span class="swatch st-guest"></span>客人已選位</li>
+            
+            <li><span class="swatch st-highlight"></span>同組訂單</li>
+          </ul>
+          <div class="map-zoom-controls">
+            <button type="button" id="staff-zoom" class="secondary">放大座位圖</button>
+            <button type="button" id="staff-fit" class="secondary">顯示完整平面圖</button>
+          </div>
+        </div>
+        <nav id="staff-zones" class="staff-zones" aria-label="跳至座位區域"></nav>
+        <div id="staff-assignment" class="staff-assignment" hidden>
+          <div id="assignment-text"></div>
+          <div class="staff-actions">
+            <button type="button" id="assignment-save" class="primary">確認指派</button>
+            <button type="button" id="assignment-cancel" class="secondary">取消</button>
+          </div>
+        </div>
+        <div class="map-scroll" id="map-scroll" tabindex="0" aria-label="41 席座位平面圖">
+          <div id="seat-map" class="seat-map svg-floorplan" role="group" aria-label="rizy 41 席座位圖"></div>
+        </div>
+        <p class="small muted staff-map-note">共 41 席。點擊已選座位可查看同組訂單；不同顏色代表不同組別。放大後可左右滑動。</p>
+        <ul id="staff-area-legend" class="area-legend" aria-label="區域圖例"></ul>
+      </section>
+
+      <aside class="staff-side">
+        <section id="staff-detail" class="staff-panel" aria-live="polite"></section>
+        <section class="staff-panel">
+          <h2>已選位名單 <span id="selected-count"></span></h2>
+          <ul id="staff-selected" class="staff-list"></ul>
+        </section>
+        <section class="staff-panel">
+          <h2>尚未選位／待現場安排名單 <span id="pending-count"></span></h2>
+          <ul id="staff-pending" class="staff-list"></ul>
+        </section>
+      </aside>
+    </div>
+    </div>
+  </main>
+  <footer class="wrap site-footer">此後台直接讀寫 12 月正式報名表。指派或釋放座位會立即儲存。</footer>
+</body>
+</html>

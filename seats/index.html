@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#26251f">
+  <title>rizy 演出選位｜MileSpace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20261227live1">
+  <script src="rules.js?v=20261227live1" defer></script>
+  <script src="seats-config.js?v=20261227live1" defer></script>
+  <script src="live-config.js?v=20261227live1" defer></script>
+  <script src="app.js?v=20261227live1" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./" aria-label="MileSpace 選位首頁">MileSpace</a>
+      <a class="staff-link" href="./staff.html">現場工作人員後台</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div id="demo-banner" class="demo-banner" hidden>
+      <span><strong>12 月試用模式</strong>　使用虛構測試訂單，不會寫入正式報名表。預設忽略 12 月已過的選位截止時間。</span>
+      <button type="button" id="reset-demo" class="text-button">重設示範</button>
+    </div>
+
+    <div class="demo-banner"><span><strong>12 月正式選位</strong>　送出後會寫入 12 月報名表。實測期間暫停選位截止限制。</span></div>
+
+    <ol class="steps" aria-label="選位步驟">
+      <li data-step="1" aria-current="step"><span>1</span>驗證入場資料</li>
+      <li data-step="2"><span>2</span>選擇座位</li>
+      <li data-step="3"><span>3</span>完成鎖定</li>
+    </ol>
+
+    <div id="global-error" class="notice error" role="alert" hidden></div>
+
+    <section id="verify-view" class="verify-layout" aria-labelledby="verify-title">
+      <div class="intro">
+        <h1 id="verify-title">選擇你的<br>爵士現場座位</h1>
+        <p>收到付款確認信後，選擇演出場次，輸入確認信中的入場編號（報名表「編號」欄）與報名時填寫的電話後四碼，即可選擇座位。</p>
+        <div class="rules-panel">
+          <h2>選位須知</h2>
+          <dl>
+            <div><dt>單人入場</dt><dd>優先選擇① 吧台區（7 席）；吧台 7 席全滿後，開放② 黃色沙發角落區（10 席）。</dd></div>
+            <div><dt>兩人以上</dt><dd>可選② 黃色沙發角落區（10 席）、③ 舞台前左側圓桌（6 席）、④ 舞台前靠牆長沙發（12 席）或⑤ 後方座位區（6 席）。</dd></div>
+            <div><dt>截止時間</dt><dd>原訂開演前 3 小時截止，12 月實測期間暫停截止。送出後無法修改。</dd></div>
+          </dl>
+        </div>
+      </div>
+
+      <div class="verify-side">
+        <form id="verify-form" class="verify-form" novalidate>
+          <h2>驗證入場資料</h2>
+          <label for="show">演出場次</label>
+          <select id="show" name="show" required></select>
+          <div id="demo-show-controls" class="demo-show-controls" hidden>
+            <p id="demo-show-info" class="small muted"></p>
+            <label class="cutoff-toggle"><input type="checkbox" id="simulate-cutoff"><span>模擬此場次已過開演前 3 小時截止</span></label>
+          </div>
+
+          <div class="field-pair">
+            <div>
+              <label for="code">入場編號</label>
+              <input id="code" name="code" type="text" placeholder="例如 A01" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" required>
+            </div>
+            <div>
+              <label for="phone">電話後四碼</label>
+              <input id="phone" name="phone" type="text" inputmode="numeric" pattern="[0-9]{4}" placeholder="4 位數字" autocomplete="off" maxlength="4" required>
+            </div>
+          </div>
+          <p id="verify-error" class="form-error" role="alert" hidden></p>
+          <button class="primary full" id="verify-button" type="submit">驗證並開始選位</button>
+          <p class="small muted">僅限已確認付款的訂單。角落區與吧台區無法完整看到樂團。</p>
+        </form>
+
+        <section id="demo-panel" class="demo-panel" aria-labelledby="demo-title" hidden>
+          <h2 id="demo-title">試用各種選位情境</h2>
+          <p class="small muted">點選測試訂單，進入目前選擇的場次。A03 會進入吧台已滿的模擬場次，A05 會進入已截止的模擬場次。</p>
+          <div id="demo-presets" class="demo-presets"></div>
+        </section>
+      </div>
+    </section>
+
+    <section id="seat-view" hidden aria-labelledby="seat-title">
+      <div class="section-heading">
+        <div>
+          <h1 id="seat-title" tabindex="-1">選擇座位</h1>
+          <p id="seat-show" class="muted"></p>
+        </div>
+        <button type="button" class="text-button back-button">返回驗證</button>
+      </div>
+
+      <div class="seat-layout">
+        <div class="map-column">
+          <div id="rule-notice" class="notice" role="status"></div>
+          <ul class="legend" aria-label="座位狀態圖例">
+            <li><span class="swatch available"></span>可選</li>
+            <li><span class="swatch selected">✓</span>已選</li>
+            <li><span class="swatch taken">×</span>已售出</li>
+            <li><span class="swatch unavailable">–</span>不適用本票種</li>
+          </ul>
+          <div class="map-toolbar">
+            <span id="map-zoom-hint" class="small muted">需要更大的座位按鈕時可放大</span>
+            <div class="map-zoom-controls">
+              <button type="button" id="map-zoom-more" class="secondary" aria-controls="seat-map" hidden>再放大</button>
+              <button type="button" id="map-zoom" class="secondary" aria-pressed="false" aria-controls="seat-map">放大座位圖</button>
+            </div>
+          </div>
+          <nav id="map-zone-nav" class="map-zone-nav" aria-label="跳至座位區域"></nav>
+          <div class="map-scroll" id="map-scroll" tabindex="0" aria-label="座位平面圖">
+            <div id="seat-map" class="seat-map" role="group" aria-label="rizy 座位圖"></div>
+          </div>
+          <p id="map-note" class="small muted map-note"></p>
+          <ul id="area-legend" class="area-legend" aria-label="區域圖例"></ul>
+          <ul id="zone-list" class="zone-list"></ul>
+        </div>
+
+        <aside class="summary" aria-label="選位摘要">
+          <h2>你的訂單</h2>
+          <dl class="order-details">
+            <div><dt>入場編號</dt><dd id="summary-code"></dd></div>
+            <div><dt>姓名</dt><dd id="summary-name"></dd></div>
+            <div><dt>票數</dt><dd id="summary-tickets"></dd></div>
+            <div><dt>選位截止</dt><dd id="summary-cutoff"></dd></div>
+          </dl>
+          <div class="selection-box">
+            <p id="selection-count" class="selection-count" aria-live="polite">已選 0 / 0 席</p>
+            <ul id="selected-list" class="selected-list"></ul>
+            <p id="selection-message" class="small" role="status" aria-live="polite"></p>
+            <button type="button" id="confirm-button" class="primary full" disabled>確認座位</button>
+            <button type="button" id="refresh-button" class="secondary full">更新座位狀況</button>
+            <p class="small muted">座位會在你送出確認後鎖定。送出後無法修改。</p>
+          </div>
+        </aside>
+      </div>
+      <div class="mobile-selection-bar">
+        <strong id="mobile-selection-count">已選 0 / 0 席</strong>
+        <button type="button" id="mobile-confirm-button" class="primary" disabled>確認座位</button>
+      </div>
+    </section>
+
+    <section id="result-view" class="result-view" hidden aria-labelledby="result-title">
+      <div class="receipt">
+        <div id="result-mark" class="result-mark" aria-hidden="true">✓</div>
+        <h1 id="result-title" tabindex="-1">座位已鎖定</h1>
+        <p id="result-description"></p>
+        <div id="receipt-seats" class="receipt-seats"></div>
+        <dl id="receipt-details" class="order-details"></dl>
+        <a class="primary full result-staff-link staff-link" href="./staff.html">現場工作人員後台</a>
+        <button type="button" class="secondary full back-button">返回驗證其他訂單</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap site-footer">MileSpace × rizy　如需協助，請聯絡 MileSpace。<br><a class="staff-link footer-staff-link" href="./staff.html">現場工作人員後台</a></footer>
+
+  <dialog id="confirm-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-warning">
+    <h2 id="dialog-title">確認鎖定座位</h2>
+    <p id="dialog-warning" class="dialog-warning">送出後無法修改，確定鎖定這些座位嗎？</p>
+    <p id="dialog-show" class="small muted"></p>
+    <ul id="dialog-seats" class="dialog-seats"></ul>
+    <p id="dialog-limited" class="limited-warning" hidden>你選擇的座位包含視線受限區，該區域無法完整看到樂團。</p>
+    <p id="dialog-error" class="form-error" role="alert" hidden></p>
+    <div class="dialog-actions">
+      <button type="button" id="cancel-button" class="secondary" autofocus>再想想</button>
+      <button type="button" id="submit-button" class="primary">確定鎖定</button>
+    </div>
+  </dialog>
+  <dialog id="photo-dialog" class="photo-dialog" aria-labelledby="photo-title">
+    <div class="photo-dialog-header">
+      <h2 id="photo-title">實景照</h2>
+      <button type="button" id="photo-close" class="secondary" autofocus>關閉</button>
+    </div>
+    <p id="photo-description" class="small muted"></p>
+    <div id="photo-content" class="photo-content"></div>
+  </dialog>
+</body>
+</html>
