@@ -538,3 +538,29 @@ dialog.photo-dialog { max-width: 520px; }
   .summary .order-details > div { flex-wrap: wrap; gap: 2px 8px; }
   .summary .order-details dd { margin-left: auto; }
 }
+
+/* 試用頁導覽 */
+
+.staff-link {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 40px; padding: 6px 12px; border-radius: 4px;
+  border: 1px solid #b9a47d; color: #fff0cc;
+  text-decoration: none; font-size: 14px; font-weight: 600; line-height: 1.35;
+  text-align: center;
+}
+.footer-staff-link { margin-top: 10px; color: var(--ink); border-color: var(--line); }
+.result-staff-link { margin-bottom: 10px; min-height: 48px; color: #fffaf0; border-color: var(--ink); }
+.demo-show-controls { margin: -8px 0 18px; }
+.demo-show-controls .cutoff-toggle {
+  display: flex; align-items: flex-start; gap: 8px; margin: 10px 0 0;
+  font-weight: 400; line-height: 1.5; cursor: pointer;
+}
+.cutoff-toggle input { width: 18px; min-height: 18px; height: 18px; margin: 2px 0 0; flex: none; accent-color: var(--ink); }
+
+
+@media (max-width: 759px) {
+  .header-inner { min-height: 56px; }
+  .brand { font-size: 29px; }
+  .staff-link { font-size: 13px; padding: 5px 9px; }
+  .demo-banner { flex-wrap: wrap; }
+}

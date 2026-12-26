@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#26251f">
+  <title>現場工作人員後台（測試）｜MileSpace</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="staff.css">
+  <script src="seats-config.js" defer></script>
+  <script src="demo-data.js" defer></script>
+  <script src="staff.js" defer></script>
+</head>
+<body class="staff-body">
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./index.html?demo=1" aria-label="返回選位頁">MileSpace</a>
+      <a id="guest-link" class="staff-link" href="./index.html?demo=1">返回客人選位頁</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="staff-top">
+      <div class="staff-heading">
+        <h1>現場工作人員後台</h1>
+        <span class="staff-test">測試模式</span>
+      </div>
+      <div class="staff-show">
+        <label for="staff-show">演出場次</label>
+        <select id="staff-show"></select>
+      </div>
+      <div id="staff-stats" class="staff-stats" aria-live="polite"></div>
+    </div>
+    <p id="staff-message" class="staff-message" role="status" hidden></p>
+
+    <div class="staff-layout">
+      <section class="staff-map-column" aria-label="座位平面圖">
+        <div class="staff-map-toolbar">
+          <ul class="legend">
+            <li><span class="swatch st-free"></span>空位・可指派</li>
+            <li><span class="swatch st-guest"></span>客人已選位</li>
+            <li><span class="swatch st-staff"></span>工作人員指派</li>
+            <li><span class="swatch st-highlight"></span>同組訂單</li>
+          </ul>
+          <div class="map-zoom-controls">
+            <button type="button" id="staff-zoom" class="secondary">放大座位圖</button>
+            <button type="button" id="staff-fit" class="secondary">顯示完整平面圖</button>
+          </div>
+        </div>
+        <nav id="staff-zones" class="staff-zones" aria-label="跳至座位區域"></nav>
+        <div id="staff-assignment" class="staff-assignment" hidden>
+          <div id="assignment-text"></div>
+          <div class="staff-actions">
+            <button type="button" id="assignment-save" class="primary">確認指派</button>
+            <button type="button" id="assignment-cancel" class="secondary">取消</button>
+          </div>
+        </div>
+        <div class="map-scroll" id="map-scroll" tabindex="0" aria-label="41 席座位平面圖">
+          <div id="seat-map" class="seat-map svg-floorplan" role="group" aria-label="rizy 41 席座位圖"></div>
+        </div>
+        <p class="small muted staff-map-note">共 41 席。點擊已選座位可查看同組訂單；不同顏色代表不同組別。放大後可左右滑動。</p>
+        <ul id="staff-area-legend" class="area-legend" aria-label="區域圖例"></ul>
+      </section>
+
+      <aside class="staff-side">
+        <section id="staff-detail" class="staff-panel" aria-live="polite"></section>
+        <section class="staff-panel">
+          <h2>已選位名單 <span id="selected-count"></span></h2>
+          <ul id="staff-selected" class="staff-list"></ul>
+        </section>
+        <section class="staff-panel">
+          <h2>尚未選位／待現場安排名單 <span id="pending-count"></span></h2>
+          <ul id="staff-pending" class="staff-list"></ul>
+        </section>
+      </aside>
+    </div>
+  </main>
+  <footer class="wrap site-footer">
+    測試資料只儲存在目前的瀏覽器，與客人選位頁共用，不會寫入正式報名表。
+    <button type="button" id="staff-reset" class="text-button">重設所有測試資料</button>
+  </footer>
+</body>
+</html>

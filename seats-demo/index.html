@@ -13,19 +13,20 @@
   <link rel="stylesheet" href="styles.css">
   <script src="rules.js" defer></script>
   <script src="seats-config.js" defer></script>
+  <script src="demo-data.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="./" aria-label="MileSpace 選位首頁">MileSpace</a>
-      <span class="venue-name">rizy 現場音樂</span>
+      <a class="staff-link" href="./staff.html?demo=1">現場工作人員後台（測試）</a>
     </div>
   </header>
 
   <main class="wrap">
     <div id="demo-banner" class="demo-banner" hidden>
-      <span><strong>示範模式</strong>　使用測試資料，不會寫入正式報名表。</span>
+      <span><strong>12 月試用模式</strong>　使用虛構測試訂單，不會寫入正式報名表。預設忽略 12 月已過的選位截止時間。</span>
       <button type="button" id="reset-demo" class="text-button">重設示範</button>
     </div>
 
@@ -56,6 +57,10 @@
           <h2>驗證入場資料</h2>
           <label for="show">演出場次</label>
           <select id="show" name="show" required></select>
+          <div id="demo-show-controls" class="demo-show-controls" hidden>
+            <p id="demo-show-info" class="small muted"></p>
+            <label class="cutoff-toggle"><input type="checkbox" id="simulate-cutoff"><span>模擬此場次已過開演前 3 小時截止</span></label>
+          </div>
 
           <div class="field-pair">
             <div>
@@ -74,7 +79,7 @@
 
         <section id="demo-panel" class="demo-panel" aria-labelledby="demo-title" hidden>
           <h2 id="demo-title">試用各種選位情境</h2>
-          <p class="small muted">點選任一測試訂單，直接進入對應畫面。</p>
+          <p class="small muted">點選測試訂單，進入目前選擇的場次。A03 會進入吧台已滿的模擬場次，A05 會進入已截止的模擬場次。</p>
           <div id="demo-presets" class="demo-presets"></div>
         </section>
       </div>
@@ -145,12 +150,13 @@
         <p id="result-description"></p>
         <div id="receipt-seats" class="receipt-seats"></div>
         <dl id="receipt-details" class="order-details"></dl>
+        <a class="primary full result-staff-link staff-link" href="./staff.html?demo=1">現場工作人員後台（測試）</a>
         <button type="button" class="secondary full back-button">返回驗證其他訂單</button>
       </div>
     </section>
   </main>
 
-  <footer class="wrap site-footer">MileSpace × rizy　如需協助，請聯絡 MileSpace。</footer>
+  <footer class="wrap site-footer">MileSpace × rizy　如需協助，請聯絡 MileSpace。<br><a class="staff-link footer-staff-link" href="./staff.html?demo=1">現場工作人員後台（測試）</a></footer>
 
   <dialog id="confirm-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-warning">
     <h2 id="dialog-title">確認鎖定座位</h2>

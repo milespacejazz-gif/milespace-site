@@ -8,20 +8,10 @@
   const params = new URLSearchParams(location.search);
   const isDemo = !API_URL.trim() || params.get("demo") === "1";
   const R = window.MileSpaceRules;
-  const STORAGE_KEY = "milespace-rizy-seats-demo-v41";
-
-  const demoShows = [
-    { key: "demo-open", label: "示範場次：一般選位", start: "2027-01-02T21:00:00+08:00" },
-    { key: "demo-bar-full", label: "示範場次：吧台已滿", start: "2027-01-03T21:00:00+08:00" },
-    { key: "demo-closed", label: "示範場次：已截止選位", start: "2027-01-04T21:00:00+08:00" }
-  ];
-  const presets = [
-    { code: "A01", phone: "1111", show: "demo-open", count: 1, name: "示範單人", description: "1 張票，只能選吧台" },
-    { code: "A02", phone: "2222", show: "demo-open", count: 2, name: "示範雙人", description: "2 張票，可選主區與角落區" },
-    { code: "A03", phone: "3333", show: "demo-bar-full", count: 1, name: "示範單人", description: "1 張票，吧台已滿，改選角落區" },
-    { code: "A04", phone: "4444", show: "demo-open", count: 2, name: "示範雙人", description: "已完成選位，查看鎖定座位" },
-    { code: "A05", phone: "5555", show: "demo-closed", count: 2, name: "示範雙人", description: "已過截止時間，由現場安排" }
-  ];
+  const D = window.MileSpaceDemo;
+  const STORAGE_KEY = D.STORAGE_KEY;
+  const demoShows = D.shows;
+  const presets = D.presets;
 
   let config;
   let shows = [];
@@ -56,40 +46,16 @@
     }).format(date) + "（台北時間）";
   }
 
-  function initialDemo() {
-    const ids = (zone) => config.seats.filter(s => s.zone === zone).map(s => s.id);
-    return {
-      bookings: presets.map(p => ({
-        code: p.code, phone: p.phone, show: p.show, count: p.count, name: p.name,
-        payment: "ok",
-        seats: p.code === "A04" ? ids("stage_left").slice(0, 2) : [],
-        selectedAt: p.code === "A04" ? "2027-01-01T15:00:00+08:00" : ""
-      })),
-      occupied: {
-        "demo-open": ids("bar").slice(0, 3).concat(ids("banquette").slice(0, 2), ids("corner").slice(0, 1)),
-        "demo-bar-full": ids("bar").concat(ids("corner").slice(0, 1), ids("stage_left").slice(0, 2)),
-        "demo-closed": ids("bar").slice(0, 2)
-      }
-    };
-  }
-
   function saveDemo() {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(demo)); } catch (_) { /* 無法儲存時仍可在本頁測試 */ }
+    if (!D.save(demo)) message("global-error", "無法儲存至瀏覽器，請確認瀏覽器允許使用本機儲存空間。");
   }
 
   function loadDemo() {
-    demo = initialDemo();
-    try {
-      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
-      if (saved && Array.isArray(saved.bookings) && saved.occupied &&
-          presets.every(p => saved.bookings.some(b => b.code === p.code && Array.isArray(b.seats)))) {
-        demo = saved;
-      }
-    } catch (_) { /* 使用初始示範資料 */ }
+    demo = D.load();
   }
 
   function demoNow(show) {
-    return show.key === "demo-closed" ? R.cutoff(show.start) : R.parseStart(show.start) - 24 * 60 * 60 * 1000;
+    return D.now(demo || D.load(), show);
   }
 
   function demoRequest(body) {
@@ -106,10 +72,7 @@
     if (!booking) return { ok: false, code: "AUTH_FAILED", message: "查無相符的入場資料，請確認場次、入場編號與手機後四碼。" };
     if (booking.payment !== "ok") return { ok: false, code: "PAYMENT_UNCONFIRMED", message: "尚未確認付款，請等待付款確認信。" };
 
-    const occupied = [...new Set([
-      ...(demo.occupied[show.key] || []),
-      ...demo.bookings.filter(b => b.show === show.key).flatMap(b => b.seats)
-    ])];
+    const occupied = D.occupied(demo, show.key);
     const now = demoNow(show);
     const base = {
       ok: true,
@@ -125,7 +88,8 @@
       });
       if (!result.ok) return { ...result, occupied, allowedZones: R.allowedZones(booking.count, config, occupied) };
       booking.seats = body.seats.slice();
-      booking.selectedAt = new Date(now).toISOString();
+      booking.selectedAt = new Date().toISOString();
+      booking.assignedBy = "guest";
       saveDemo();
       return { ...base, status: "selected", seats: booking.seats.slice(), selectedAt: booking.selectedAt };
     }
@@ -181,6 +145,7 @@
   }
 
   function view(name) {
+    updateDemoControls();
     for (const v of ["verify", "seat", "result"]) $(v + "-view").hidden = v !== name;
     const step = name === "verify" ? 1 : name === "seat" ? 2 : 3;
     document.querySelectorAll(".steps li").forEach(li => {
@@ -741,17 +706,42 @@
       const b = el("button", "preset");
       b.type = "button";
       b.dataset.preset = p.code;
-      b.append(el("strong", "", p.code), el("span", "preset-description", p.description), el("span", "preset-phone", p.phone));
-      b.setAttribute("aria-label", p.code + "，手機後四碼 " + p.phone + "，" + p.description);
+      b.append(el("strong", "", p.code), el("span", "preset-description", p.name + "｜" + p.description), el("span", "preset-phone", p.phone));
+      b.setAttribute("aria-label", p.code + "，" + p.name + "，手機後四碼 " + p.phone + "，" + p.description);
       b.addEventListener("click", () => {
         if (busy) return;
-        $("show").value = p.show;
+        if (!$("show").value) $("show").value = demoShows[0].key;
+        if (p.code === "A03") $("show").value = "demo-bar-full";
+        if (p.code === "A05") $("show").value = "demo-closed";
+        updateDemoControls();
         $("code").value = p.code;
         $("phone").value = p.phone;
         verify();
       });
       return b;
     }));
+  }
+
+  function activeShowKey() {
+    return (session && session.show && session.show.key) || $("show").value || demoShows[0].key;
+  }
+
+  function updateDemoControls() {
+    if (!isDemo) return;
+    const key = activeShowKey();
+    const show = D.findShow(key) || demoShows[0];
+    document.querySelectorAll(".staff-link").forEach(a => {
+      a.href = "./staff.html?demo=1&show=" + encodeURIComponent(show.key);
+    });
+    const state = D.load();
+    demo = state;
+    const selectedShow = D.findShow($("show").value) || demoShows[0];
+    const info = selectedShow.simulation
+      ? "此場次為模擬情境，使用虛構測試訂單。"
+      : "實際報名規模：" + selectedShow.scale + "。下方為獨立的虛構測試訂單，各場次分開儲存。";
+    $("demo-show-info").textContent = info;
+    $("simulate-cutoff").checked = selectedShow.simulation === "closed" || Boolean(state.closedShows[selectedShow.key]);
+    $("simulate-cutoff").disabled = selectedShow.simulation === "closed";
   }
 
   async function init() {
@@ -798,7 +788,12 @@
         }
       } else if (shows.length === 1) {
         select.value = shows[0].key;
+      } else if (isDemo && shows.length) {
+        select.value = shows[0].key;
       }
+      document.querySelectorAll(".staff-link").forEach(a => { a.hidden = !isDemo; });
+      $("demo-show-controls").hidden = !isDemo;
+      updateDemoControls();
       $("verify-button").disabled = !shows.length;
     } catch (_) {
       message("global-error", "無法載入選位頁面，請重新整理或聯絡 MileSpace。");
@@ -844,11 +839,64 @@
   document.querySelectorAll(".back-button").forEach(b => b.addEventListener("click", back));
   $("reset-demo").addEventListener("click", () => {
     if (!isDemo || busy) return;
-    demo = initialDemo();
-    try { localStorage.removeItem(STORAGE_KEY); } catch (_) { /* 忽略 */ }
+    if (!window.confirm("要重設所有場次的測試選位嗎？前台與工作人員後台都會恢復初始資料。")) return;
+    D.reset();
+    demo = D.load();
     back();
     $("verify-form").reset();
+    $("show").value = demoShows[0].key;
+    updateDemoControls();
   });
+
+  $("show").addEventListener("change", updateDemoControls);
+  $("simulate-cutoff").addEventListener("change", () => {
+    if (!isDemo || busy) return;
+    const show = D.findShow($("show").value);
+    if (!show || show.simulation === "closed") return;
+    demo = D.load();
+    demo.closedShows[show.key] = $("simulate-cutoff").checked;
+    saveDemo();
+    updateDemoControls();
+  });
+
+  function syncDemoView() {
+    if (!isDemo || !config) return;
+    demo = D.load();
+    updateDemoControls();
+    if (!session || !credentials) return;
+    if (busy) {
+      setTimeout(syncDemoView, 200);
+      return;
+    }
+    const data = demoRequest({ action: "verify", ...credentials });
+    if (!data.ok) return;
+    session = data;
+    if (data.status === "selected" || data.status === "closed") {
+      selected = [];
+      if ($("confirm-dialog").open) $("confirm-dialog").close();
+      if ($("result-view").hidden) {
+        renderResult(data);
+      } else {
+        const y = window.scrollY;
+        renderResult(data);
+        window.scrollTo({ top: y, behavior: "auto" });
+      }
+      return;
+    }
+    const wasResult = !$("result-view").hidden;
+    selected = selected.filter(id => {
+      const seat = config.seats.find(s => s.id === id);
+      return seat && !data.occupied.includes(id) && data.allowedZones.includes(seat.zone);
+    });
+    renderSeats();
+    if (wasResult) view("seat");
+    $("selection-message").textContent = "座位狀況已更新。";
+  }
+  window.addEventListener("storage", e => {
+    if (e.key === STORAGE_KEY || e.key === null) syncDemoView();
+  });
+  window.addEventListener("pageshow", e => { if (e.persisted) syncDemoView(); });
+  window.addEventListener("focus", syncDemoView);
 
   setInterval(() => {
     if (!session || session.status !== "open" || busy) return;
